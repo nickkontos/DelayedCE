@@ -1,0 +1,13 @@
+name: DelayedCE
+version: 1.0.2
+main: com.lilocappu.delayedce.DelayedCE
+api-version: '1.21'
+softdepend: [ConditionalEvents]
+commands:
+  cedelay:
+    description: Reload DelayedCE config
+    usage: /cedelay reload
+    permission: delayedce.reload
+permissions:
+  delayedce.reload:
+    default: op
