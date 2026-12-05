@@ -18,14 +18,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
-/**
- * Plugin: DelayedCE
- * Purpose: Delays ConditionalEvents triggers so vanilla broadcasts happen first.
- * Notes: Built for Paper 1.21.x (Java 21).
- */
-
 public final class DelayedCE extends JavaPlugin implements Listener {
-    // Compile with Java 21 target (class file version 65) for Paper 1.21.x.
     private List<String> advancementEvents = Collections.emptyList();
     private List<String> deathEvents = Collections.emptyList();
     private List<String> deathSkipWorlds = Collections.emptyList();

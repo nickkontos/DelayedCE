@@ -1,30 +1,25 @@
 # DelayedCE
 
-Delays ConditionalEvents call actions by a configurable number of ticks so vanilla announcements appear first.
+Runs ConditionalEvents call events after a short delay so vanilla messages appear first
+Handles advancements, deaths, joins and quits
 
-## What it does
-- Hooks advancement, death, join, and quit events.
-- Calls ConditionalEvents “call” events after a delay.
-- Skips death calls in specific worlds (e.g., purgatory).
+Build with Java 21 or later and Maven. First install your ConditionalEvents jar into the local Maven cache:
 
-## Config (`plugins/DelayedCE/config.yml`)
-- `delay_ticks`: tick delay before calling CE events.
-- `advancement_events`: list of CE call event names to fire on advancements.
-- `death_events`: list of CE call event names to fire on deaths.
-- `death_skip_worlds`: list of world names to skip death events in.
-- `join_events`: list of CE call event names to fire on join.
-- `quit_events`: list of CE call event names to fire on quit.
+```sh
+mvn install:install-file -Dfile=/path/to/ConditionalEvents.jar -DgroupId=local.conditional-events -DartifactId=conditionalevents -Dversion=4.80.3 -Dpackaging=jar -DgeneratePom=true
+mvn package
+```
 
-### Variables passed to ConditionalEvents
-- Advancements: `advancement_key` (e.g., `minecraft:adventure/kill_a_mob`).
-- Deaths: `cause` (Bukkit `DamageCause`).
+Copy `target/DelayedCE.jar` into `plugins/` alongside ConditionalEvents
+The build is checked against ConditionalEvents 4.80.3
 
-## Commands
-- `/cedelay reload` (permission `delayedce.reload`)
+Add the call event names to `plugins/DelayedCE/config.yml`. The example lists are empty
+The default delay is one tick. Worlds in `death_skip_worlds` do not trigger death calls
 
-## Build
-- Java 21 (class file version 65)
-- Paper 1.21.x
+Advancement calls get `advancement_key`, death calls get `cause`
 
-## Related
-- ConditionalEvents: https://www.spigotmc.org/resources/conditional-events.82274/
+```text
+/cedelay reload
+```
+
+Reload requires `delayedce.reload`, which defaults to operators

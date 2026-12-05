@@ -1,37 +1,11 @@
-# Delay in ticks before ConditionalEvents call actions run.
-# 1 tick is usually enough for vanilla announcements to appear first.
+# Wait one tick for the vanilla message
 delay_ticks: 1
 
-# ConditionalEvents "call" event names to run for advancements.
-advancement_events:
-  - adv_special_ewout
-  - adv_special_ellis
-  - adv_special_stefan
-  - adv_special_jordi
-  - adv_special_martijn
-  - adv_special_sander
-  - adv_special_nicolas
-  - adv_special_giannis
-  - adv_special_lzet_d_w
+# Add the call event names from your ConditionalEvents configuration
+advancement_events: []
+death_events: []
+join_events: []
+quit_events: []
 
-# ConditionalEvents "call" event names to run for deaths.
-death_events:
-  - death_special_ewout
-  - death_special_ellis
-  - death_special_stefan
-  - death_special_jordi
-  - death_special_martijn
-  - death_special_sander
-  - death_special_nicolas
-  - death_special_giannis
-  - death_fall
-  - death_lava
-  - death_drowning
-  - death_fire
-  - death_fire_tick
-  - death_explosion
-  - death_pvp
-
-# Skip death call events in these worlds.
 death_skip_worlds:
   - purgatory
